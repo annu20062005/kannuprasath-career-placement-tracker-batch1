@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Placement Readiness Tracker</title>
+    <meta name="theme-color" content="#102a43">
+    <meta name="description" content="Plan your placement preparation, track skills and tasks, and monitor your progress toward career goals.">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+  <body>
+    <div class="app-container">
+      <!-- ============ SIDEBAR ============ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-icon">S</span>
+          <span class="brand-name">Placement Tracker</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <ul class="nav-list">
+            <li class="nav-item active" data-section="dashboard">
+              <span class="nav-icon">&#9632;</span>
+              <span class="nav-label">Dashboard</span>
+            </li>
+            <li class="nav-item" data-section="profile">
+              <span class="nav-icon">&#9675;</span>
+              <span class="nav-label">My Profile</span>
+            </li>
+            <li class="nav-item" data-section="goals">
+              <span class="nav-icon">&#9733;</span>
+              <span class="nav-label">Career Goals</span>
+            </li>
+            <li class="nav-item" data-section="roadmap">
+              <span class="nav-icon">&#9656;</span>
+              <span class="nav-label">Roadmap</span>
+            </li>
+            <li class="nav-item" data-section="tasks">
+              <span class="nav-icon">&#9744;</span>
+              <span class="nav-label">Tasks</span>
+            </li>
+            <li class="nav-item" data-section="skills">
+              <span class="nav-icon">&#9650;</span>
+              <span class="nav-label">Skills &amp; Progress</span>
+            </li>
+            <li class="nav-item" data-section="readiness">
+              <span class="nav-icon">&#9678;</span>
+              <span class="nav-label">Readiness Assessment</span>
+            </li>
+            <li class="nav-item" data-section="analytics">
+              <span class="nav-icon">&#9776;</span>
+              <span class="nav-label">Analytics &amp; History</span>
+            </li>
+            <li class="nav-item" data-section="achievements">
+              <span class="nav-icon">&#9670;</span>
+              <span class="nav-label">Achievements</span>
+            </li>
+            
+<li class="nav-item" data-section="skillGaps">
+  <span class="nav-icon">◇</span>
+  <span class="nav-label">Skill Gap Analysis</span>
+</li>
+
+<li class="nav-item" data-section="recommendations">
+  <span class="nav-icon">✦</span>
+  <span class="nav-label">Recommendations</span>
+</li>
+
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p class="footer-text">Student Edition v1.0</p>
+        </div>
+      </aside>
+
+      <!-- ============ MAIN CONTENT ============ -->
+      <div class="main-area">
+        <!-- ============ HEADER ============ -->
+        <header class="header">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">&#9776;</button>
+          <div class="header-title">
+            <h1>Placement Readiness Tracker</h1>
+          </div>
+          <div class="header-right">
+            <div class="header-greeting">
+              <span class="greeting-text" id="greetingText">Welcome, Student</span>
+              <span class="header-date" id="currentDate"></span>
+            </div>
+            <div class="header-profile" title="My Profile" id="headerProfile">
+              <span class="profile-avatar">S</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- ============ CONTENT WRAPPER ============ -->
+        <main class="content" id="content">
+
+          <!-- ===== DASHBOARD SECTION ===== -->
+          <section class="page-section active" id="dashboard">
+            <div class="dashboard-intro">
+              <div class="dashboard-intro-copy">
+                <span class="eyebrow">YOUR PLACEMENT JOURNEY</span>
+                <h2 class="section-title">Dashboard</h2>
+                <p class="section-subtitle">A clear overview of your preparation, progress and next steps.</p>
+                <p class="dashboard-role-meta" id="dashboardRoleMeta">Build your plan, track your skills and keep moving forward.</p>
+              </div>
+              <div class="dashboard-intro-mark" aria-hidden="true">✦</div>
+            </div>
+
+            <!-- Summary cards -->
+            <div class="summary-cards">
+              <div class="card summary-card">
+                <div class="card-icon progress-icon">&#9650;</div>
+                <div class="card-body">
+                  <span class="card-value" id="overallProgressValue">0%</span>
+                  <span class="card-label">Overall Preparation</span>
+                </div>
+                <div class="card-bar">
+                  <div class="bar-fill" id="overallProgressBar" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="card summary-card">
+                <div class="card-icon readiness-icon">&#9678;</div>
+                <div class="card-body">
+                  <span class="card-value" id="readinessScoreValue">--</span>
+                  <span class="card-label">Placement Readiness Score</span>
+                </div>
+                <div class="card-bar">
+                  <div class="bar-fill readiness-bar" id="readinessScoreBar" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="card summary-card">
+                <div class="card-icon total-icon">&#9744;</div>
+                <div class="card-body">
+                  <span class="card-value" id="totalTasksValue">0</span>
+                  <span class="card-label">Total Tasks</span>
+                </div>
+              </div>
+
+              <div class="card summary-card">
+                <div class="card-icon done-icon">&#10003;</div>
+                <div class="card-body">
+                  <span class="card-value" id="completedTasksValue">0</span>
+                  <span class="card-label">Completed Tasks</span>
+                </div>
+              </div>
+
+              <div class="card summary-card">
+                <div class="card-icon pending-icon">&#9656;</div>
+                <div class="card-body">
+                  <span class="card-value" id="pendingTasksValue">0</span>
+                  <span class="card-label">Pending Tasks</span>
+                </div>
+              </div>
+
+              <div class="card summary-card">
+                <div class="card-icon inprogress-icon">&#9656;</div>
+                <div class="card-body">
+                  <span class="card-value" id="inprogressTasksValue">0</span>
+                  <span class="card-label">In-Progress Tasks</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skill progress section -->
+            <div class="dashboard-row">
+              <div class="card panel-card">
+                <h3 class="panel-title">Skill Progress</h3>
+                <div id="dashboardSkillProgress"></div>
+              </div>
+            </div>
+
+            <!-- Bottom row: milestones, activities, recommendations -->
+            <div class="dashboard-grid-3">
+              <div class="card panel-card">
+                <h3 class="panel-title">Upcoming Milestones</h3>
+                <div id="upcomingMilestonesPanel"></div>
+              </div>
+
+              <div class="card panel-card">
+                <h3 class="panel-title">Recent Activities</h3>
+                <div id="recentActivitiesPanel"></div>
+              </div>
+
+              <div class="card panel-card">
+                <h3 class="panel-title">Recommended Next Steps</h3>
+                <div id="recommendedNextStepsPanel"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== MY PROFILE ===== -->
+          <section class="page-section" id="profile">
+            <h2 class="section-title">My Profile</h2>
+            <p class="section-subtitle">Your personal and academic details</p>
+
+            <!-- Profile message area -->
+            <div id="profileMessage" class="form-message"></div>
+
+            <!-- Profile display (shown when profile is saved) -->
+            <div id="profileDisplay" class="profile-display"></div>
+
+            <!-- Profile form -->
+            <div id="profileFormContainer" class="card form-card">
+              <h3 class="form-title">Student Details</h3>
+              <form id="profileForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="profileName">Student Name <span class="required">*</span></label>
+                    <input type="text" id="profileName" name="profileName" placeholder="e.g. Rahul Sharma" />
+                    <span class="field-error" id="errorProfileName"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="profileInstitution">Academic Institution <span class="required">*</span></label>
+                    <input type="text" id="profileInstitution" name="profileInstitution" placeholder="e.g. Indian Institute of Technology" />
+                    <span class="field-error" id="errorProfileInstitution"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="profileDegree">Degree and Branch <span class="required">*</span></label>
+                    <input type="text" id="profileDegree" name="profileDegree" placeholder="e.g. B.Tech in Computer Science" />
+                    <span class="field-error" id="errorProfileDegree"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="profileYear">Current Year of Study <span class="required">*</span></label>
+                    <select id="profileYear" name="profileYear">
+                      <option value="">Select year</option>
+                      <option value="1st Year">1st Year</option>
+                      <option value="2nd Year">2nd Year</option>
+                      <option value="3rd Year">3rd Year</option>
+                      <option value="4th Year">4th Year</option>
+                      <option value="Final Year">Final Year</option>
+                    </select>
+                    <span class="field-error" id="errorProfileYear"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="profileCgpa">Current CGPA / Percentage <span class="required">*</span></label>
+                    <input type="text" id="profileCgpa" name="profileCgpa" placeholder="e.g. 8.5 CGPA or 85%" />
+                    <span class="field-error" id="errorProfileCgpa"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="profileEmail">Email Address <span class="required">*</span></label>
+                    <input type="email" id="profileEmail" name="profileEmail" placeholder="e.g. rahul@example.com" />
+                    <span class="field-error" id="errorProfileEmail"></span>
+                  </div>
+                  <div class="form-group form-group-full">
+                    <label for="profileSkills">Technical Skills</label>
+                    <textarea id="profileSkills" name="profileSkills" rows="3" placeholder="e.g. Java, Python, Data Structures, SQL, React"></textarea>
+                  </div>
+                  <div class="form-group form-group-full">
+                    <label for="profileInterests">Career Interests</label>
+                    <textarea id="profileInterests" name="profileInterests" rows="3" placeholder="e.g. Software Development, Data Science, Full Stack Engineering"></textarea>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="profileSaveBtn">Save Profile</button>
+                  <button type="button" class="btn btn-secondary" id="profileCancelBtn" style="display:none;">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- ===== CAREER GOALS ===== -->
+          <section class="page-section" id="goals">
+            <h2 class="section-title">Career Goals</h2>
+            <p class="section-subtitle">Set and track your career aspirations</p>
+
+            <!-- Goals message area -->
+            <div id="goalsMessage" class="form-message"></div>
+
+            <!-- Goal form -->
+            <div class="card form-card">
+              <h3 class="form-title" id="goalFormTitle">Add New Career Goal</h3>
+              <form id="goalForm" novalidate>
+                <input type="hidden" id="goalEditId" value="" />
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="goalRole">Target Job Role <span class="required">*</span></label>
+                    <input type="text" id="goalRole" name="goalRole" placeholder="e.g. Software Engineer" />
+                    <span class="field-error" id="errorGoalRole"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="goalCompany">Target Company</label>
+                    <input type="text" id="goalCompany" name="goalCompany" placeholder="e.g. Google (optional)" />
+                  </div>
+                  <div class="form-group form-group-full">
+                    <label for="goalObjectives">Preparation Objectives <span class="required">*</span></label>
+                    <textarea id="goalObjectives" name="goalObjectives" rows="3" placeholder="e.g. Master DSA, build 2 full-stack projects, practice system design"></textarea>
+                    <span class="field-error" id="errorGoalObjectives"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="goalDeadline">Target Completion Date <span class="required">*</span></label>
+                    <input type="date" id="goalDeadline" name="goalDeadline" />
+                    <span class="field-error" id="errorGoalDeadline"></span>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="goalSubmitBtn">Add Goal</button>
+                  <button type="button" class="btn btn-secondary" id="goalCancelBtn" style="display:none;">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Goals list -->
+            <div class="goals-list-container">
+              <h3 class="goals-list-title">Your Career Goals</h3>
+              <div id="goalsList" class="goals-list"></div>
+            </div>
+          </section>
+
+          <!-- ===== ROADMAP ===== -->
+          <section class="page-section" id="roadmap">
+            <h2 class="section-title">Roadmap</h2>
+            <p class="section-subtitle">Your step-by-step preparation journey</p>
+
+            <!-- Roadmap message area -->
+            <div id="roadmapMessage" class="form-message"></div>
+
+            <!-- Milestone form -->
+            <div class="card form-card">
+              <h3 class="form-title" id="milestoneFormTitle">Add New Milestone</h3>
+              <form id="milestoneForm" novalidate>
+                <input type="hidden" id="milestoneEditId" value="" />
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="milestoneTitle">Milestone Title <span class="required">*</span></label>
+                    <input type="text" id="milestoneTitle" name="milestoneTitle" placeholder="e.g. Master Arrays and Linked Lists" />
+                    <span class="field-error" id="errorMilestoneTitle"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="milestoneCategory">Category <span class="required">*</span></label>
+                    <select id="milestoneCategory" name="milestoneCategory">
+                      <option value="">Select category</option>
+                      <option value="DSA">DSA</option>
+                      <option value="Web Development">Web Development</option>
+                      <option value="Programming Languages">Programming Languages</option>
+                      <option value="Core CS Subjects">Core CS Subjects</option>
+                      <option value="Projects">Projects</option>
+                      <option value="Aptitude">Aptitude</option>
+                    </select>
+                    <span class="field-error" id="errorMilestoneCategory"></span>
+                  </div>
+                  <div class="form-group form-group-full">
+                    <label for="milestoneDescription">Description</label>
+                    <textarea id="milestoneDescription" name="milestoneDescription" rows="3" placeholder="Describe what this milestone covers"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="milestoneTargetDate">Target Date <span class="required">*</span></label>
+                    <input type="date" id="milestoneTargetDate" name="milestoneTargetDate" />
+                    <span class="field-error" id="errorMilestoneTargetDate"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="milestoneStatus">Status <span class="required">*</span></label>
+                    <select id="milestoneStatus" name="milestoneStatus">
+                      <option value="Not Started">Not Started</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Completed">Completed</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="milestoneSubmitBtn">Add Milestone</button>
+                  <button type="button" class="btn btn-secondary" id="milestoneCancelBtn" style="display:none;">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Milestone list grouped by category -->
+            <div class="roadmap-list-container">
+              <h3 class="goals-list-title">Your Roadmap Milestones</h3>
+              <div id="milestoneList" class="milestone-list"></div>
+            </div>
+          </section>
+
+          <!-- ===== TASKS ===== -->
+          <section class="page-section" id="tasks">
+            <h2 class="section-title">Tasks</h2>
+            <p class="section-subtitle">Manage your preparation tasks</p>
+
+            <!-- Task message area -->
+            <div id="taskMessage" class="form-message"></div>
+
+            <!-- Task form -->
+            <div class="card form-card">
+              <h3 class="form-title" id="taskFormTitle">Add New Task</h3>
+              <form id="taskForm" novalidate>
+                <input type="hidden" id="taskEditId" value="" />
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="taskTitle">Task Title <span class="required">*</span></label>
+                    <input type="text" id="taskTitle" name="taskTitle" placeholder="e.g. Solve 10 array problems" />
+                    <span class="field-error" id="errorTaskTitle"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="taskCategory">Category <span class="required">*</span></label>
+                    <select id="taskCategory" name="taskCategory">
+                      <option value="">Select category</option>
+                      <option value="DSA">DSA</option>
+                      <option value="Web Development">Web Development</option>
+                      <option value="Programming Languages">Programming Languages</option>
+                      <option value="Core CS Subjects">Core CS Subjects</option>
+                      <option value="Projects">Projects</option>
+                      <option value="Aptitude">Aptitude</option>
+                    </select>
+                    <span class="field-error" id="errorTaskCategory"></span>
+                  </div>
+                  <div class="form-group form-group-full">
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" name="taskDescription" rows="2" placeholder="Brief description of the task"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="taskDueDate">Due Date <span class="required">*</span></label>
+                    <input type="date" id="taskDueDate" name="taskDueDate" />
+                    <span class="field-error" id="errorTaskDueDate"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="taskPriority">Priority <span class="required">*</span></label>
+                    <select id="taskPriority" name="taskPriority">
+                      <option value="Low">Low</option>
+                      <option value="Medium">Medium</option>
+                      <option value="High">High</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="taskStatus">Status <span class="required">*</span></label>
+                    <select id="taskStatus" name="taskStatus">
+                      <option value="Pending">Pending</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Completed">Completed</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="taskMilestone">Linked Milestone</label>
+                    <select id="taskMilestone" name="taskMilestone">
+                      <option value="">None</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="taskSubmitBtn">Add Task</button>
+                  <button type="button" class="btn btn-secondary" id="taskCancelBtn" style="display:none;">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Task filters -->
+            <div class="card filter-bar">
+              <div class="filter-group">
+  <label for="taskSearch">Search Tasks</label>
+  <input
+    type="text"
+    id="taskSearch"
+    placeholder="Search by task title..."
+  />
+</div>
+
+              <div class="filter-group">
+                <label for="filterCategory">Category</label>
+                <select id="filterCategory">
+                  <option value="">All</option>
+                  <option value="DSA">DSA</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Programming Languages">Programming Languages</option>
+                  <option value="Core CS Subjects">Core CS Subjects</option>
+                  <option value="Projects">Projects</option>
+                  <option value="Aptitude">Aptitude</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="filterPriority">Priority</label>
+                <select id="filterPriority">
+                  <option value="">All</option>
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="filterStatus">Status</label>
+                <select id="filterStatus">
+                  <option value="">All</option>
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-secondary" id="clearFiltersBtn">Clear Filters</button>
+            </div>
+
+            <!-- Task list -->
+            <div class="tasks-list-container">
+              <div class="task-export-actions">
+           <button type="button" id="exportDataBtn" class="btn btn-secondary">
+          Export My Data (JSON)
+        </button>
+         </div>
+              <h3 class="goals-list-title" id="taskListTitle">Your Tasks</h3>
+              <div id="taskList" class="task-list"></div>
+            </div>
+          </section>
+
+          <!-- ===== SKILLS & PROGRESS ===== -->
+          <section class="page-section" id="skills">
+            <h2 class="section-title">Skills &amp; Progress</h2>
+            <p class="section-subtitle">Detailed breakdown of each skill area</p>
+
+            <!-- Skill summary cards -->
+            <div class="summary-cards">
+              <div class="card summary-card">
+                <div class="card-icon total-icon">&#9650;</div>
+                <div class="card-body">
+                  <span class="card-value" id="skillTotalCategories">0</span>
+                  <span class="card-label">Total Skill Categories</span>
+                </div>
+              </div>
+              <div class="card summary-card">
+                <div class="card-icon progress-icon">&#9744;</div>
+                <div class="card-body">
+                  <span class="card-value" id="skillActiveCategories">0</span>
+                  <span class="card-label">Categories With Tasks</span>
+                </div>
+              </div>
+              <div class="card summary-card">
+                <div class="card-icon done-icon">&#10003;</div>
+                <div class="card-body">
+                  <span class="card-value" id="skillTotalCompleted">0</span>
+                  <span class="card-label">Completed Tasks (All Categories)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skill progress list -->
+            <div class="card panel-card">
+              <h3 class="panel-title">Category Progress</h3>
+              <div id="skillProgressList" class="skills-list"></div>
+            </div>
+          </section>
+
+          <!-- ===== READINESS ASSESSMENT ===== -->
+          <section class="page-section" id="readiness">
+            
+<h2 class="section-title">Readiness Assessment</h2>
+<p class="section-subtitle">Evaluate your placement readiness</p>
+
+<div class="card">
+  <h3>Placement Readiness</h3>
+  <p>Track your preparation and identify areas to improve.</p>
+
+  <div class="readiness-assessment-summary">
+    <div>
+      <span class="card-value" id="assessmentReadinessScore">0%</span>
+      <span class="card-label">Overall Readiness</span>
+    </div>
+    <div>
+      <span class="card-value" id="assessmentReadinessLevel">Beginner</span>
+      <span class="card-label">Readiness Level</span>
+    </div>
+  </div>
+
+  <h3>Preparation by Category</h3>
+  <div id="readinessCategoryBreakdown">
+    <p>Add preparation tasks to see your category breakdown.</p>
+  </div>
+
+  <h3>Recommended Improvements</h3>
+  <div id="readinessRecommendations">
+    <p>Your recommendations will appear here.</p>
+  </div>
+</div>
+
+          </section>
+
+          <!-- ===== ANALYTICS & HISTORY ===== -->
+          <section class="page-section" id="analytics">
+            
+<h2 class="section-title">Analytics &amp; History</h2>
+<p class="section-subtitle">Track your progress over time</p>
+
+<div class="analytics-summary-grid">
+  <div class="card">
+    <span class="card-label">Total Tasks</span>
+    <span class="card-value" id="analyticsTotalTasks">0</span>
+  </div>
+
+  <div class="card">
+    <span class="card-label">Completed Tasks</span>
+    <span class="card-value" id="analyticsCompletedTasks">0</span>
+  </div>
+
+  <div class="card">
+    <span class="card-label">Overall Completion</span>
+    <span class="card-value" id="analyticsCompletionRate">0%</span>
+  </div>
+
+  <div class="card">
+    <span class="card-label">Completed Milestones</span>
+    <span class="card-value" id="analyticsCompletedMilestones">0</span>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Category Progress</h3>
+  <div id="analyticsCategoryProgress">
+    <p>Your category progress will appear here.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Activity History</h3>
+  <p>Review your recorded preparation activities.</p>
+  <div id="analyticsActivityHistory">
+    <p>Your activity history will appear here.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Progress Insights</h3>
+  <div id="analyticsInsights">
+    <p>Your progress insights will appear here.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Historical Progress</h3>
+  <p>Compare your recorded progress across different dates.</p>
+  <div id="progressHistoryList">
+    <p>Your historical progress will appear here.</p>
+  </div>
+</div>
+
+
+<div class="card">
+  <h3>Previous Readiness Scores</h3>
+  <p>Review how your readiness score changes over time.</p>
+  <div id="readinessScoreHistoryList">
+    <p>Your previous readiness scores will appear here.</p>
+  </div>
+</div>
+
+          </section>
+
+          <!-- ===== ACHIEVEMENTS ===== -->
+          <section class="page-section" id="achievements">
+            
+<h2 class="section-title">Achievements &amp; Consistency</h2>
+<p class="section-subtitle">Celebrate your progress and build consistent habits</p>
+
+<div class="analytics-summary-grid">
+  <div class="card">
+    <span class="card-label">Achievements Earned</span>
+    <span class="card-value" id="achievementsEarnedCount">0</span>
+  </div>
+
+  <div class="card">
+    <span class="card-label">Current Streak</span>
+    <span class="card-value" id="currentStreakValue">0 days</span>
+  </div>
+
+  <div class="card">
+    <span class="card-label">Longest Streak</span>
+    <span class="card-value" id="longestStreakValue">0 days</span>
+  </div>
+
+  <div class="card">
+    <span class="card-label">Activity This Week</span>
+    <span class="card-value" id="weeklyActivityValue">0 days</span>
+  </div>
+</div>
+
+<div class="card">
+  <h3>My Achievements</h3>
+  <p>Earn achievements as you complete preparation tasks and milestones.</p>
+  <div id="achievementsList">
+    <p>Your achievements will appear here.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Consistency Tracker</h3>
+  <p>Track the days on which you record completed preparation tasks.</p>
+  <div id="consistencyCalendar">
+    <p>Your activity calendar will appear here.</p>
+  </div>
+</div>
+
+          </section>
+         
+<!-- Part 10: Skill Gaps -->
+<section class="page-section" id="skillGaps">
+  <h2 class="section-title">Skill Gap Analysis</h2>
+  <p class="section-subtitle">
+    Identify preparation areas that need more attention.
+  </p>
+
+  <div class="card">
+    <h3>Your Skill Gaps</h3>
+    <div id="skillGapsContent">
+      <p>Your skill gap analysis will appear here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Part 10: Recommendations -->
+<section class="page-section" id="recommendations">
+  <h2 class="section-title">Recommendations</h2>
+  <p class="section-subtitle">
+    Get suggestions based on your preparation progress.
+  </p>
+
+  <div class="card">
+    <h3>Recommended Next Steps</h3>
+    <div id="recommendationsContent">
+      <p>Your personalized recommendations will appear here.</p>
+    </div>
+  </div>
+</section>
+
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
